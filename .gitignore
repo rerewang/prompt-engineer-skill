@@ -28,3 +28,6 @@ yarn-error.log*
 tmp/
 temp/
 *.tmp
+
+# Test files (generated locally, not for version control)
+test/

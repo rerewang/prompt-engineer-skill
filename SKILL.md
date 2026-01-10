@@ -46,9 +46,18 @@ Automatically detect user intent and choose the appropriate mode:
 
 **Process**:
 1. **Platform Detection**: Identify target platform (Midjourney/SD/DALL-E/etc.)
-2. **Enhancement**: Expand description with rich visual details
-3. **Optimization**: Apply platform-specific syntax and best practices
-4. **Format**: Output prompt(s) optimized for the target platform
+2. **Validation Check**: Apply validation rules from `references/validation-rules.md`
+   - Verify consistency (ethnicity/eyes, era/clothing, style compatibility)
+   - Check technical feasibility (camera settings, platform limits)
+3. **Dependency Auto-Add**: Apply rules from `references/dependency-rules.md`
+   - Auto-add complementary attributes (era → clothing, director → lighting style)
+   - Ensure completeness based on context
+4. **Element Selection**: Use high-quality elements from `references/element-index.md`
+   - Prefer quality score 8.0+ elements
+   - Check platform compatibility
+5. **Enhancement**: Expand description with rich visual details
+6. **Optimization**: Apply platform-specific syntax and best practices
+7. **Format**: Output prompt(s) optimized for the target platform
 
 ### Mode C: Prompt Optimization
 
@@ -106,6 +115,29 @@ When generating image prompts, automatically include:
 4. **Technical Quality**: Platform-appropriate quality keywords
 5. **Composition**: "close-up", "wide shot", "aerial view", etc.
 
+### Validation and Dependency Systems (NEW)
+
+Before finalizing any image prompt, apply:
+
+**1. Validation Rules** (`references/validation-rules.md`):
+- Check for logical consistency (ethnicity/eye color, era/clothing, style conflicts)
+- Verify technical feasibility (camera settings, platform limits)
+- Ensure cultural accuracy and appropriateness
+- **Action Levels**: BLOCK (critical), WARN (suboptimal), OPTIMIZE (suggest improvement)
+
+**2. Dependency Rules** (`references/dependency-rules.md`):
+- Auto-add complementary attributes when keywords detected
+- Examples:
+  - `ancient` → traditional clothing, natural lighting, era-appropriate props
+  - `Zhang Yimou` → dramatic rim lighting, red/gold palette, cinematic composition
+  - `cyberpunk` → neon lights, rain, fog, night setting
+- **Override**: Users can disable with `[NO AUTO]` or by explicit contradiction
+
+**3. Element Index** (`references/element-index.md`):
+- Use high-quality keywords (score 8.0+) for optimal results
+- Check platform compatibility before adding elements
+- Reference 250+ indexed elements across 10 categories
+
 ## Output Format
 
 Provide multiple optimized variations when appropriate:
@@ -144,6 +176,9 @@ The skill includes comprehensive reference materials:
 - **references/prompt-database.md**: Curated examples organized by category
 - **references/quality-patterns.md**: Proven quality boosters and magic keywords
 - **references/platform-comparison.md**: When to use which platform
+- **references/validation-rules.md** ⭐ **NEW**: 15 consistency checking rules (ethnicity/eyes, era/clothing, technical limits)
+- **references/dependency-rules.md** ⭐ **NEW**: 25+ auto-inference rules (era→clothing, director→lighting, genre→atmosphere)
+- **references/element-index.md** ⭐ **NEW**: 250+ high-quality keywords with scores and platform compatibility
 
 Load these references as needed based on the user's request.
 
